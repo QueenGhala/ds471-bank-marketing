@@ -1,0 +1,282 @@
+{
+  "raw_rows": 41188,
+  "duplicates": 12,
+  "positives": 4639,
+  "unknown": {
+    "job": 330,
+    "marital": 80,
+    "education": 1731,
+    "default": 8597,
+    "housing": 990,
+    "loan": 990
+  },
+  "split": [
+    {
+      "set": "Training",
+      "rows": 28823,
+      "positives": 3247,
+      "positive_rate": 0.1126530895465427
+    },
+    {
+      "set": "Validation",
+      "rows": 6176,
+      "positives": 696,
+      "positive_rate": 0.11269430051813471
+    },
+    {
+      "set": "Test",
+      "rows": 6177,
+      "positives": 696,
+      "positive_rate": 0.11267605633802817
+    }
+  ],
+  "feature_relevance": [
+    "euribor3m",
+    "cons.price.idx",
+    "cons.conf.idx",
+    "contacted_before",
+    "poutcome"
+  ],
+  "campaign_cap": 14.0,
+  "encoded_features": 60,
+  "forest_features": [
+    "euribor3m",
+    "contacted_before",
+    "poutcome_success",
+    "cons.conf.idx",
+    "cons.price.idx"
+  ],
+  "neural_search": [
+    {
+      "layers": [
+        64
+      ],
+      "alpha": 0.1,
+      "epoch": 24,
+      "train_loss": 0.2663123003782328,
+      "val_loss": 0.2748891081480557,
+      "train_auc": 0.8157142949691344,
+      "val_auc": 0.7982628838409263
+    },
+    {
+      "layers": [
+        64,
+        32
+      ],
+      "alpha": 0.01,
+      "epoch": 9,
+      "train_loss": 0.26710799309456085,
+      "val_loss": 0.2762424013417109,
+      "train_auc": 0.8146517299624234,
+      "val_auc": 0.7952584895964427
+    },
+    {
+      "layers": [
+        64,
+        32
+      ],
+      "alpha": 0.1,
+      "epoch": 19,
+      "train_loss": 0.26302418508506314,
+      "val_loss": 0.2741961913282752,
+      "train_auc": 0.8234149260177028,
+      "val_auc": 0.7951832420924574
+    },
+    {
+      "layers": [
+        32
+      ],
+      "alpha": 0.1,
+      "epoch": 24,
+      "train_loss": 0.2703024965283106,
+      "val_loss": 0.2758114378905108,
+      "train_auc": 0.8080565923126847,
+      "val_auc": 0.7951633159241547
+    },
+    {
+      "layers": [
+        32
+      ],
+      "alpha": 0.0001,
+      "epoch": 24,
+      "train_loss": 0.2673407815217386,
+      "val_loss": 0.2757794338813869,
+      "train_auc": 0.8139587224182974,
+      "val_auc": 0.794613510990855
+    },
+    {
+      "layers": [
+        64,
+        32
+      ],
+      "alpha": 0.0001,
+      "epoch": 7,
+      "train_loss": 0.26888772370138414,
+      "val_loss": 0.27626469890202265,
+      "train_auc": 0.8101610348148417,
+      "val_auc": 0.7944766496769863
+    },
+    {
+      "layers": [
+        64
+      ],
+      "alpha": 0.0001,
+      "epoch": 17,
+      "train_loss": 0.2646084765708032,
+      "val_loss": 0.27548560423495766,
+      "train_auc": 0.8206631016874748,
+      "val_auc": 0.79435604392147
+    },
+    {
+      "layers": [
+        64
+      ],
+      "alpha": 0.01,
+      "epoch": 17,
+      "train_loss": 0.26523457708502046,
+      "val_loss": 0.27543096432261754,
+      "train_auc": 0.8194231635486726,
+      "val_auc": 0.7943505380065442
+    },
+    {
+      "layers": [
+        32
+      ],
+      "alpha": 0.01,
+      "epoch": 24,
+      "train_loss": 0.26773318568189375,
+      "val_loss": 0.27577769000169544,
+      "train_auc": 0.8131588334131773,
+      "val_auc": 0.7941525872556422
+    }
+  ],
+  "neural_stop": 34,
+  "large_best": {
+    "epoch": 4,
+    "train_loss": 0.2641816021900445,
+    "val_loss": 0.2765095881174698,
+    "train_auc": 0.8223811043691928,
+    "val_auc": 0.7864068137008138
+  },
+  "large_last": {
+    "epoch": 80.0,
+    "train_loss": 0.03511942330671664,
+    "val_loss": 1.094049616147526,
+    "train_auc": 0.998146691602142,
+    "val_auc": 0.6877801461951506
+  },
+  "tuning": [
+    {
+      "model": "Logistic Regression",
+      "parameters": {
+        "C": 0.1
+      },
+      "cv_train_auc": 0.7874615973029624,
+      "cv_auc": 0.7841343866752735,
+      "train_auc": 0.7870202110964246,
+      "val_auc": 0.7895208018709623
+    },
+    {
+      "model": "Decision Tree",
+      "parameters": {
+        "max_depth": 7,
+        "min_samples_leaf": 20
+      },
+      "cv_train_auc": 0.8072419034893918,
+      "cv_auc": 0.7901111680115218,
+      "train_auc": 0.8059427031559365,
+      "val_auc": 0.7906217226696871
+    },
+    {
+      "model": "Random Forest",
+      "parameters": {
+        "max_depth": 12,
+        "min_samples_leaf": 5
+      },
+      "cv_train_auc": 0.8595566133529144,
+      "cv_auc": 0.7963260291001377,
+      "train_auc": 0.8507276007236149,
+      "val_auc": 0.8018290125010487
+    },
+    {
+      "model": "Neural Network",
+      "parameters": {
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.1,
+        "learning_rate_init": 0.001,
+        "best_epoch": 24
+      },
+      "train_auc": 0.8157142949691344,
+      "val_auc": 0.7982628838409263
+    }
+  ],
+  "results": [
+    {
+      "model": "Logistic Regression",
+      "threshold": 0.18501672937679695,
+      "accuracy": 0.87178241864983,
+      "precision": 0.44759825327510916,
+      "recall": 0.5890804597701149,
+      "f1": 0.5086848635235732,
+      "auc": 0.8099847802334921,
+      "tn": 4975,
+      "fp": 506,
+      "fn": 286,
+      "tp": 410
+    },
+    {
+      "model": "Decision Tree",
+      "threshold": 0.17142857142857143,
+      "accuracy": 0.876315363445038,
+      "precision": 0.4621380846325167,
+      "recall": 0.5962643678160919,
+      "f1": 0.520702634880803,
+      "auc": 0.8103153369948851,
+      "tn": 4998,
+      "fp": 483,
+      "fn": 281,
+      "tp": 415
+    },
+    {
+      "model": "Random Forest",
+      "threshold": 0.19105752451051156,
+      "accuracy": 0.8797150720414441,
+      "precision": 0.4735658042744657,
+      "recall": 0.6048850574712644,
+      "f1": 0.5312302839116719,
+      "auc": 0.8237180898694969,
+      "tn": 5013,
+      "fp": 468,
+      "fn": 275,
+      "tp": 421
+    },
+    {
+      "model": "Neural Network",
+      "threshold": 0.2242304689448001,
+      "accuracy": 0.8832766715233933,
+      "precision": 0.4848116646415553,
+      "recall": 0.5732758620689655,
+      "f1": 0.5253456221198156,
+      "auc": 0.8181026880739524,
+      "tn": 5057,
+      "fp": 424,
+      "fn": 297,
+      "tp": 399
+    },
+    {
+      "model": "Always no",
+      "threshold": null,
+      "accuracy": 0.8873239436619719,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "auc": 0.5,
+      "tn": 5481,
+      "fp": 0,
+      "fn": 696,
+      "tp": 0
+    }
+  ]
+}
